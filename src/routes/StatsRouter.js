@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const stats_1 = require("../controllers/stats");
+const middlewares_1 = require("../middlewares");
+const StateSchema_1 = require("../schemas/StateSchema");
+const StatsRoute = (0, express_1.Router)();
+StatsRoute.use(middlewares_1.MiddleWares.useAuthorization);
+StatsRoute.get('/', middlewares_1.MiddleWares.validate({ query: StateSchema_1.findStateTotalSchema }), stats_1.StatsController.getCounts);
+exports.default = StatsRoute;

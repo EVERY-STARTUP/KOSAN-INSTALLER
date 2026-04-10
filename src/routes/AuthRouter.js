@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../controllers/auth");
+const middlewares_1 = require("../middlewares");
+const AuthSchema_1 = require("../schemas/AuthSchema");
+const AuthRoute = (0, express_1.Router)();
+AuthRoute.post('/login', middlewares_1.MiddleWares.validate({ body: AuthSchema_1.loginSchema }), auth_1.authController.userLogin);
+AuthRoute.post('/register', middlewares_1.MiddleWares.validate({ body: AuthSchema_1.registerSchema }), auth_1.authController.userRegister);
+AuthRoute.patch('/reset-password', middlewares_1.MiddleWares.validate({ body: AuthSchema_1.updatePasswordSchema }), auth_1.authController.updatePassword);
+exports.default = AuthRoute;

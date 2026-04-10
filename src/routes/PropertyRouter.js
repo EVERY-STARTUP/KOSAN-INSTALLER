@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const property_1 = require("../controllers/property");
+const middlewares_1 = require("../middlewares");
+const PropertySchema_1 = require("../schemas/PropertySchema");
+const PropertyRoute = (0, express_1.Router)();
+PropertyRoute.use(middlewares_1.MiddleWares.useAuthorization);
+PropertyRoute.get('/', middlewares_1.MiddleWares.validate({ query: PropertySchema_1.findAllPropertySchema }), property_1.PropertyController.findAll);
+PropertyRoute.get('/detail/:propertyId', middlewares_1.MiddleWares.validate({ params: PropertySchema_1.findDetailPropertySchema }), property_1.PropertyController.findDetail);
+PropertyRoute.post('/', middlewares_1.MiddleWares.validate({ body: PropertySchema_1.createPropertySchema }), property_1.PropertyController.create);
+PropertyRoute.patch('/', middlewares_1.MiddleWares.validate({ body: PropertySchema_1.updatePropertySchema }), property_1.PropertyController.update);
+PropertyRoute.delete('/:propertyId', middlewares_1.MiddleWares.validate({ params: PropertySchema_1.removePropertySchema }), property_1.PropertyController.remove);
+exports.default = PropertyRoute;

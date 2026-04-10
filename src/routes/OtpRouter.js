@@ -1,0 +1,10 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const otp_1 = require("../controllers/otp");
+const middlewares_1 = require("../middlewares");
+const OtpSchema_1 = require("../schemas/OtpSchema");
+const OtpRoute = (0, express_1.Router)();
+OtpRoute.post('/request', middlewares_1.MiddleWares.validate({ body: OtpSchema_1.requestOtpSchema }), otp_1.otpController.requestOtp);
+OtpRoute.post('/verify', middlewares_1.MiddleWares.validate({ body: OtpSchema_1.verifyOtpSchema }), otp_1.otpController.verifyOtp);
+exports.default = OtpRoute;

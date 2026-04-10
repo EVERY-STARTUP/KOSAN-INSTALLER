@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const resident_1 = require("../controllers/resident");
+const middlewares_1 = require("../middlewares");
+const ResidentSchema_1 = require("../schemas/ResidentSchema");
+const ResidentRoute = (0, express_1.Router)();
+ResidentRoute.use(middlewares_1.MiddleWares.useAuthorization);
+ResidentRoute.get('/', middlewares_1.MiddleWares.validate({ query: ResidentSchema_1.findAllResidentSchema }), resident_1.ResidentController.findAll);
+ResidentRoute.get('/detail/:residentId', middlewares_1.MiddleWares.validate({ params: ResidentSchema_1.findDetailResidentSchema }), resident_1.ResidentController.findDetail);
+ResidentRoute.post('/', middlewares_1.MiddleWares.validate({ body: ResidentSchema_1.createResidentSchema }), resident_1.ResidentController.create);
+ResidentRoute.patch('/', middlewares_1.MiddleWares.validate({ body: ResidentSchema_1.updateResidentSchema }), resident_1.ResidentController.update);
+ResidentRoute.delete('/:residentId', middlewares_1.MiddleWares.validate({ params: ResidentSchema_1.removeResidentSchema }), resident_1.ResidentController.remove);
+exports.default = ResidentRoute;

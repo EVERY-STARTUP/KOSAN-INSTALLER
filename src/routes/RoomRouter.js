@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const room_1 = require("../controllers/room");
+const middlewares_1 = require("../middlewares");
+const RoomSchema_1 = require("../schemas/RoomSchema");
+const RoomRoute = (0, express_1.Router)();
+RoomRoute.use(middlewares_1.MiddleWares.useAuthorization);
+RoomRoute.get('/', middlewares_1.MiddleWares.validate({ query: RoomSchema_1.findAllRoomSchema }), room_1.RoomController.findAll);
+RoomRoute.get('/detail/:roomId', middlewares_1.MiddleWares.validate({ params: RoomSchema_1.findDetailRoomSchema }), room_1.RoomController.findDetail);
+RoomRoute.post('/', middlewares_1.MiddleWares.validate({ body: RoomSchema_1.createRoomSchema }), room_1.RoomController.create);
+RoomRoute.patch('/', middlewares_1.MiddleWares.validate({ body: RoomSchema_1.updateRoomSchema }), room_1.RoomController.update);
+RoomRoute.delete('/:roomId', middlewares_1.MiddleWares.validate({ params: RoomSchema_1.removeRoomSchema }), room_1.RoomController.remove);
+exports.default = RoomRoute;

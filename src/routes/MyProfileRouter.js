@@ -1,0 +1,12 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const middlewares_1 = require("../middlewares");
+const myProfile_1 = require("../controllers/myProfile");
+const MyProfileSchema_1 = require("../schemas/MyProfileSchema");
+const MyProfileRoute = (0, express_1.Router)();
+MyProfileRoute.use(middlewares_1.MiddleWares.useAuthorization);
+MyProfileRoute.get('/', myProfile_1.MyProfileController.find);
+MyProfileRoute.patch('/', middlewares_1.MiddleWares.validate({ body: MyProfileSchema_1.updateMyProfileSchema }), myProfile_1.MyProfileController.update);
+MyProfileRoute.patch('/onboardings', middlewares_1.MiddleWares.validate({ body: MyProfileSchema_1.updateOnboardingSchema }), myProfile_1.MyProfileController.updateOnboardingStatus);
+exports.default = MyProfileRoute;

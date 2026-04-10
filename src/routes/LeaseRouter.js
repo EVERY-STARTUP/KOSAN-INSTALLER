@@ -1,0 +1,14 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const lease_1 = require("../controllers/lease");
+const middlewares_1 = require("../middlewares");
+const LeaseSchema_1 = require("../schemas/LeaseSchema");
+const LeaseRoute = (0, express_1.Router)();
+LeaseRoute.use(middlewares_1.MiddleWares.useAuthorization);
+LeaseRoute.get('/', middlewares_1.MiddleWares.validate({ query: LeaseSchema_1.findAllLeaseSchema }), lease_1.LeaseController.findAll);
+LeaseRoute.get('/detail/:leaseId', middlewares_1.MiddleWares.validate({ params: LeaseSchema_1.findDetailLeaseSchema }), lease_1.LeaseController.findDetail);
+LeaseRoute.post('/', middlewares_1.MiddleWares.validate({ body: LeaseSchema_1.createLeaseSchema }), lease_1.LeaseController.create);
+LeaseRoute.patch('/', middlewares_1.MiddleWares.validate({ body: LeaseSchema_1.updateLeaseSchema }), lease_1.LeaseController.update);
+LeaseRoute.delete('/:leaseId', middlewares_1.MiddleWares.validate({ params: LeaseSchema_1.removeLeaseSchema }), lease_1.LeaseController.remove);
+exports.default = LeaseRoute;

@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const appLog_1 = require("../controllers/appLog");
+const middlewares_1 = require("../middlewares");
+const AppLogSchema_1 = require("../schemas/AppLogSchema");
+const AppLogRoute = (0, express_1.Router)();
+AppLogRoute.use(middlewares_1.MiddleWares.useAuthorization);
+AppLogRoute.post('/', middlewares_1.MiddleWares.validate({ body: AppLogSchema_1.createAppLogSchema }), appLog_1.AppLogController.create);
+AppLogRoute.get('/', middlewares_1.MiddleWares.validate({ query: AppLogSchema_1.findAllAppLogsSchema }), appLog_1.AppLogController.findAll);
+exports.default = AppLogRoute;
